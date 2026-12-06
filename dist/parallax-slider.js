@@ -9,6 +9,7 @@
 //   data-wheel="horizontal"  only sideways trackpad swipes move it; vertical scrolling stays with the page
 //   data-parallax="0.2"  how far images drift; 0 turns the drift off
 //   data-zoom="1"        extra scale on top of filling the frame
+// Optional children: [data-parallax-prev] / [data-parallax-next] buttons and a [data-parallax-dots] holder.
 
 const LERP = 0.05;
 const WHEEL_SPEED = 1.75;
@@ -133,9 +134,24 @@ export function parallaxSlider(root) {
     image.style.transform = `translate3d(${shift}px, 0, 0)`;
   };
 
+  // BOMAS addition: one dot per painting, the one nearest the centre marked.
+  const dotList = root.querySelector('[data-parallax-dots]');
+  const dots = dotList ? originals.map(() => dotList.appendChild(document.createElement('span'))) : [];
+  let activeDot = -1;
+  const markCentre = () => {
+    if (!dots.length || !state.pitch) return;
+    const nearest = Math.round((state.width / 2 - state.current - state.offset - state.slideWidth / 2) / state.pitch);
+    const index = ((nearest % count) + count) % count;
+    if (index === activeDot) return;
+    dots[activeDot]?.classList.remove('is-active');
+    dots[index].classList.add('is-active');
+    activeDot = index;
+  };
+
   const paint = () => {
     track.style.transform = `translate3d(${state.current}px, 0, 0)`;
     for (let index = 0; index < images.length; index++) paintImage(index);
+    markCentre();
   };
 
   // Sizes the image to cover its frame at its natural ratio, so the part outside the frame
@@ -294,6 +310,9 @@ export function parallaxSlider(root) {
   };
 
   build(MIN_COPIES);
+  // BOMAS addition: previous / next buttons move one painting, like the arrow keys.
+  root.querySelector('[data-parallax-prev]')?.addEventListener('click', () => nudge(state.pitch));
+  root.querySelector('[data-parallax-next]')?.addEventListener('click', () => nudge(-state.pitch));
   new ResizeObserver(measure).observe(viewport);
   track.addEventListener('load', onImageLoad, true);
   if (wheel !== 'false') viewport.addEventListener('wheel', onWheel, { passive: false });
