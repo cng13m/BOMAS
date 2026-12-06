@@ -219,3 +219,6 @@ footer{padding:72px var(--gutter) 28px;gap:40px}
   .motion-enabled .hero-scroll{height:auto}
   .hero .hero-art,.motion-enabled .hero .hero-art{left:auto;right:var(--gutter);transform:rotate(-4deg)}
 }
+
+/* Italic accents inside headings use the display italic, not a fallback serif */
+h1 em,h2 em,h3 em,.statement h2 em{font-family:var(--display)!important;font-style:italic;font-weight:400!important}
