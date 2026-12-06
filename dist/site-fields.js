@@ -2,8 +2,8 @@ export const sections = [
   { title: 'Hero', fields: [
     ['heroImage', 'Moving hero painting', 'image', '/assets/botanical-study.png'],
     ['heroAlt', 'Hero image description', 'text', 'Concept artwork of cobalt blue shapes and orange flowers in a pale yellow vase', 180],
-    ['heroLine1', 'Headline · first line', 'text', 'ART TO', 18],
-    ['heroLine2', 'Headline · second line', 'text', 'LIVE WITH', 18],
+    ['heroLine1', 'Headline · first line', 'text', 'Art to', 18],
+    ['heroLine2', 'Headline · second line', 'text', 'live with', 18],
     ['heroEyebrow', 'Intro label', 'text', 'AN INDEPENDENT CREATIVE WORLD', 65],
     ['heroIntro', 'Intro text', 'textarea', 'For the love of colour.\nFor the art of everyday living.', 150],
     ['heroTag', 'Caption on painting', 'text', 'A LITTLE COLOUR GOES A LONG WAY', 65],

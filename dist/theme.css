@@ -1,0 +1,196 @@
+/* BOMAS theme — loaded last, so it defines the look on every page.
+   Two typefaces only: Instrument Serif for headlines and artwork titles, Inter Tight for everything else. */
+
+:root{
+  --display:'Instrument Serif',Georgia,'Times New Roman',serif;
+  --sans:'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --orange:#f2a03f;
+  --ink:#1f201c;
+  --ink-soft:#5b5d54;
+  --paper:#f4f1ea;
+  --card:#fffdf8;
+  --mist:#e9e5dc;
+  --rule:#dcd6cb;
+  --rule-strong:#c5bfb3;
+  --line:rgba(31,32,28,.22);
+  --gutter:clamp(20px,4.5vw,72px);
+  --fs-label:12px;
+  --fs-small:14px;
+  --fs-body:16px;
+}
+
+body{font-family:var(--sans);font-size:var(--fs-body);line-height:1.55;background:var(--paper);color:var(--ink);
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+::selection{background:var(--orange);color:var(--ink)}
+
+/* ---------- Type ---------- */
+h1,h2,h3,.hero-note p,.collection h2,.work h3,.statement h2,.page-intro h1,.category-copy h2,
+.artwork-description h2,.listing-summary h1,.product-caption h2,.menu a,.story-words,.intro-copy h2,.dialog-copy h2{
+  font-family:var(--display)!important;font-weight:400!important;letter-spacing:-.01em;text-transform:none}
+.page-intro h1 em,.statement h2 em,.hero h1>span:last-child{font-style:italic}
+
+/* One small-label style, used sparingly. */
+.small,.section-label,.breadcrumb,.sample,.product-badge,.story-label,.story-count,.menu p,.coming,
+.work-caption span,.listing-summary .section-label,.art-tag,.scroll-link,.menu-toggle,.footer-bottom{
+  font-family:var(--sans)!important;font-size:var(--fs-label);font-weight:500;letter-spacing:.08em;text-transform:uppercase;line-height:1.4}
+.hero-foot p,.collection-top p,.product-caption p,.listing-status,.listing-disclosure,.artwork-preview-note,
+.concept-note,.detail-note,.listing-image p,.categories a,.page-tabs a,.footer-links,.work>p,.listing-back,
+.back-collection,nav a{font-family:var(--sans)!important;font-size:var(--fs-small);letter-spacing:0;text-transform:none}
+.concept-note,.detail-note,.artwork-preview-note,.listing-image p,.listing-status,.listing-disclosure,
+.listing-information dd,.listing-accordion p,.product-caption p,.collection-top p,.work>p{opacity:1;color:var(--ink-soft)}
+
+/* ---------- Header and menu ---------- */
+header{padding:26px var(--gutter)}
+.brand{font:600 22px/1 var(--sans);letter-spacing:.14em}
+.brand span{font:500 9px/1 var(--sans);letter-spacing:.42em;margin:7px 0 0 2px;opacity:.75}
+nav{gap:32px;margin-right:40px}
+nav a{display:inline-flex;align-items:center;gap:8px}
+nav a span{margin:0}
+.menu{padding:140px var(--gutter) 48px;display:flex;flex-direction:column}
+.menu[hidden]{display:none}
+.menu a{font-size:clamp(44px,7vw,96px);line-height:1.15;text-transform:none;padding:6px 0}
+.menu a span{font:500 var(--fs-label) var(--sans);letter-spacing:.08em}
+.menu p{margin-top:auto;padding-top:32px}
+
+/* ---------- Hero: headline left, painting right, all visible on load ---------- */
+.hero-scroll,.motion-enabled .hero-scroll{height:auto;background:var(--orange)}
+.hero,.motion-enabled .hero-scroll .hero{
+  position:relative;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;
+  column-gap:clamp(24px,5vw,96px);row-gap:24px;height:100vh;height:100svh;min-height:640px;max-height:1040px;
+  padding:clamp(104px,14svh,140px) var(--gutter) 32px;overflow:hidden}
+.hero .hero-note,.motion-enabled .hero .hero-note{position:static;grid-column:2;grid-row:1;width:auto;margin:0;max-width:360px;opacity:1}
+.hero .hero-note p{font-size:clamp(22px,1.9vw,30px);line-height:1.15;margin:10px 0 0}
+.hero .hero-note p br{display:block}
+.hero .hero-heading,.motion-enabled .hero .hero-heading{position:static;grid-column:1;grid-row:1 / 3;align-self:end;width:auto;margin:0;transform:none}
+.hero h1,.motion-enabled .hero h1{font-size:clamp(84px,11.5vw,200px);line-height:.86;letter-spacing:-.025em;margin:0}
+.hero h1>span{display:block}
+.hero h1>span:last-child{margin:0;padding-left:.35em;white-space:nowrap}
+.hero .hero-art,.motion-enabled .hero .hero-art{
+  position:relative;inset:auto;grid-column:2;grid-row:2;align-self:center;justify-self:start;
+  width:auto;height:min(100%,62svh);max-height:600px;aspect-ratio:4/5;margin:0;
+  transform:rotate(-3deg);box-shadow:0 24px 48px -18px rgba(54,38,16,.45);animation:none;z-index:2}
+.hero .hero-art img{width:100%;height:100%;object-fit:cover;display:block}
+.hero .art-tag{left:auto;right:-14px;bottom:18px;padding:10px 14px;transform:rotate(3deg);white-space:nowrap;background:var(--paper)}
+.hero .hero-line,.motion-enabled .hero .hero-line,.hero .edition{display:none}
+.hero .hero-foot{position:static;grid-column:1 / -1;grid-row:3;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.hero .hero-foot p{margin:0;max-width:280px;text-align:right}
+.hero .scroll-link{display:inline-flex;align-items:center;gap:12px}
+.hero .down{width:40px;height:40px;border-radius:50%;font-size:18px;flex:none}
+
+/* ---------- Collection ---------- */
+.collection{padding:clamp(72px,9vw,128px) var(--gutter);background:var(--paper)}
+.collection-top{align-items:flex-end;gap:32px}
+.collection h2{font-size:clamp(52px,7vw,104px);line-height:.95;letter-spacing:-.02em;margin:18px 0 32px}
+.collection-top p{max-width:280px;font-size:16px;line-height:1.5;margin-bottom:34px}
+.categories{gap:28px;padding:18px 0 44px;border-top:1px solid var(--line)}
+.categories a{border-bottom:1px solid transparent;padding:6px 0}
+.categories a:hover{border-color:var(--ink)}
+.works{gap:clamp(24px,4vw,56px)}
+.work-image{border-radius:2px}
+.work-caption{margin-top:22px;align-items:flex-end}
+.work h3{font-size:clamp(34px,3.4vw,52px);line-height:1;margin:8px 0 0}
+.work-caption .caption-arrow{font-size:28px}
+.work>p{margin:10px 0 0}
+.image-arrow{width:44px;height:44px;background:rgba(255,253,248,.7);border-color:transparent}
+.sample{bottom:16px;left:18px;font-size:11px}
+.concept-note{margin-top:48px}
+
+/* ---------- Closing statement ---------- */
+.statement{padding:clamp(80px,10vw,140px) var(--gutter);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;column-gap:48px}
+.statement .section-label{grid-column:1 / -1}
+.statement h2{font-size:clamp(60px,9vw,150px);line-height:.92;letter-spacing:-.025em;margin:28px 0 0}
+.statement h2>span{font-size:.45em;margin-left:.2em;vertical-align:.35em}
+.round-link,.motion-enabled .statement .round-link{position:static;width:150px;height:150px;font-size:var(--fs-label);letter-spacing:.08em;line-height:1.5;margin-bottom:12px}
+.round-link span{font-size:28px;margin-top:4px}
+
+/* ---------- Footer ---------- */
+footer{padding:72px var(--gutter) 28px;gap:40px}
+.footer-brand{font:600 56px/1 var(--sans);letter-spacing:.1em}
+.footer-brand span{font:500 11px/1 var(--sans);letter-spacing:.42em;margin:12px 0 0 4px;opacity:.7}
+.footer-links{font-size:16px;gap:14px}
+.footer-bottom{margin-top:72px;opacity:.8;gap:16px;flex-wrap:wrap}
+
+/* ---------- Interior pages ---------- */
+.interior .page-intro{padding:clamp(40px,6vw,80px) var(--gutter) 0}
+.page-intro h1,.category-intro h1{font-size:clamp(56px,8vw,128px);line-height:.95;letter-spacing:-.025em;margin:0 0 clamp(28px,4vw,48px)}
+.artwork-gallery{padding:8px var(--gutter) 96px;gap:clamp(18px,2.4vw,32px)}
+.artwork-tile{border:1px solid var(--rule);background:var(--card);box-shadow:none;transition:border-color .25s,transform .35s cubic-bezier(.2,.7,.2,1)}
+.artwork-tile:hover{border-color:var(--rule-strong);transform:translateY(-3px);box-shadow:0 14px 28px -18px rgba(31,32,28,.35)}
+.product-image{background:var(--mist);border-bottom:1px solid var(--rule)}
+.product-image img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.artwork-tile:hover .product-image img{transform:scale(1.02)}
+.product-badge{background:var(--card);color:var(--ink);border:1px solid var(--rule);font-size:11px;padding:6px 9px}
+.product-caption{padding:18px 20px 20px}
+.product-caption h2{font-size:clamp(24px,2vw,30px);line-height:1.1;margin:0 0 6px}
+.catalog-controls{padding:0 var(--gutter) 96px}
+.catalog-controls .text-link{margin:0 auto;border:1px solid var(--ink);padding:14px 28px;max-width:none;display:inline-flex;gap:10px;border-radius:999px}
+.catalog-controls .text-link:hover{background:var(--ink);color:var(--paper)}
+
+/* Artwork page */
+.listing-wrap{padding:clamp(24px,4vw,48px) var(--gutter) 96px}
+.listing-image{background:var(--mist);border:1px solid var(--rule)}
+.listing-summary{background:var(--card);border:1px solid var(--rule)}
+.listing-summary h1{font-size:clamp(40px,4.4vw,68px);line-height:1;letter-spacing:-.02em}
+.listing-price{font:500 22px/1.2 var(--sans);letter-spacing:-.01em}
+.listing-summary h2{font:600 var(--fs-label)/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase}
+.purchase-unavailable{border-radius:999px;font:500 var(--fs-small) var(--sans)}
+.listing-information dl>div{font-size:var(--fs-small)}
+.listing-description p,.listing-accordion p,.seller-description{font-size:var(--fs-body);line-height:1.7;color:var(--ink)}
+.listing-accordion summary{font-size:var(--fs-small);font-weight:500}
+
+/* ---------- Tablet ---------- */
+@media(max-width:900px){
+  .hero,.motion-enabled .hero-scroll .hero{grid-template-columns:minmax(0,1fr) minmax(0,.8fr);min-height:600px}
+  .hero h1,.motion-enabled .hero h1{font-size:clamp(72px,13vw,140px)}
+  .statement{grid-template-columns:1fr}
+  .round-link,.motion-enabled .statement .round-link{margin-top:40px}
+}
+
+/* ---------- Phones: one column, everything on the first screen ---------- */
+@media(max-width:600px){
+  :root{--fs-label:11px;--fs-small:14px;--fs-body:15px;--gutter:22px}
+  header{padding:20px var(--gutter)}
+  .brand{font-size:19px}
+  .hero,.motion-enabled .hero-scroll .hero{
+    grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;row-gap:clamp(12px,2.2svh,22px);
+    min-height:560px;max-height:none;padding:clamp(84px,12svh,108px) var(--gutter) 22px}
+  .hero .hero-note,.motion-enabled .hero .hero-note{grid-column:1;grid-row:1;max-width:none}
+  .hero .hero-note p{font-size:19px;margin-top:6px}
+  .hero .hero-heading,.motion-enabled .hero .hero-heading{grid-column:1;grid-row:2;align-self:start}
+  .hero h1,.motion-enabled .hero h1{font-size:min(22vw,13svh);line-height:.86}
+  .hero h1>span:last-child{padding-left:.3em}
+  .hero .hero-art,.motion-enabled .hero .hero-art{grid-column:1;grid-row:3;justify-self:end;align-self:center;height:calc(100% - 12px);
+    max-height:min(88vw,42svh);margin-right:4%}
+  .hero .art-tag{right:auto;left:-16px;bottom:14px;font-size:10px;padding:8px 10px}
+  .hero .hero-foot{grid-row:4}
+  .hero .hero-foot p{font-size:13px;max-width:190px;line-height:1.45}
+  .hero .scroll-link{gap:10px}
+  .hero .down{width:36px;height:36px}
+  .collection-top{display:block}
+  .collection h2{font-size:52px}
+  .collection-top p{margin:0 0 24px}
+  .categories{gap:10px 22px;flex-wrap:wrap}
+  .works{grid-template-columns:1fr;gap:48px}
+  .work-image{height:min(118vw,520px)}
+  .statement{padding:72px var(--gutter) 64px}
+  .statement h2{font-size:16vw}
+  .round-link,.motion-enabled .statement .round-link{width:120px;height:120px;margin-top:36px}
+  footer{padding:56px var(--gutter) 24px}
+  .footer-brand{font-size:44px}
+  .footer-bottom{margin-top:48px;font-size:10px}
+  .artwork-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-bottom:64px}
+  .product-image{height:auto;aspect-ratio:4/5;padding:16px}
+  .product-caption{padding:12px 12px 14px}
+  .product-caption h2{font-size:20px}
+  .product-caption p{font-size:13px}
+  .product-badge{font-size:10px;top:8px;left:8px;padding:4px 7px}
+  .listing-summary{padding:24px}
+  .menu a{font-size:44px}
+}
+@media(max-width:360px){
+  .hero .art-tag{font-size:9px;letter-spacing:.04em;left:-10px}
+  .hero .hero-foot p{font-size:12px}
+}
+
+/* Section headings inside the artwork page use the label style */
+.listing-description h2,.listing-accordion h2{font-family:var(--sans)!important;font-weight:500!important;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted,#6b665d);margin:0 0 12px}
