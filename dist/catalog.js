@@ -116,12 +116,12 @@ function showArtwork(artwork) {
   fullSize.append(artworkImage(artwork));
   photo.append(fullSize, node('p', null, 'View artwork image ↗'));
   const summary = node('div', 'listing-summary');
-  summary.append(node('span', 'section-label', original ? 'ORIGINAL PAINTINGS' : 'ART PRINTS'),
+  summary.append(node('span', 'section-label', original ? 'FROM THE JOURNAL · ORIGINAL' : 'FROM THE JOURNAL · ART PRINT'),
     node('h1', null, artwork.title), node('p', 'listing-price', price(artwork)));
   if (artwork.availability) summary.append(node('p', 'listing-status', artwork.availability));
   if (artwork.description) {
     const description = node('section', 'listing-description');
-    description.append(node('h2', null, 'About this artwork'), node('p', null, artwork.description));
+    description.append(node('h2', null, 'Behind this page'), node('p', null, artwork.description));
     summary.append(description);
   }
   const facts = [['Dimensions', 'dimensions'], ['Medium', 'medium'], ['Surface / paper', 'surface'],

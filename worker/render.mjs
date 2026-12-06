@@ -1,6 +1,6 @@
 // Writes the studio's data into each page before it is sent, so visitors never see the placeholder
 // concept images or a "Loading…" gallery. The same data is embedded as JSON for site-content.js and catalog.js.
-import { artworkDetail, galleryPage, siteContent } from '../server/public-data.mjs';
+import { artworkDetail, galleryPage, journal, siteContent } from '../server/public-data.mjs';
 
 const escape = value => String(value ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const embed = data => JSON.stringify(data).replace(/</g, '\\u003c');
@@ -25,15 +25,27 @@ function tile(artwork) {
     `<div class="product-caption"><div><h2>${escape(artwork.title)}</h2><p>${escape(price(artwork))}</p></div></div></a>`;
 }
 
+// One journal page per artwork: the painting large, with only its number, title and price.
+function entry(artwork) {
+  const number = String(artwork.entry).padStart(2, '0');
+  const status = artwork.availability === 'Sold' || artwork.availability === 'Reserved' ? artwork.availability : price(artwork);
+  const meta = [artwork.year, artwork.category === 'prints' ? 'Art print' : 'Original'].filter(Boolean).join(' · ');
+  return `<li class="entry reveal"><a href="/artwork.html?id=${encodeURIComponent(artwork.id)}">` +
+    `<figure class="entry-art"><img src="${escape(artwork.image)}" alt="${escape(artwork.title)}" loading="lazy" decoding="async"></figure>` +
+    `<div class="entry-meta"><span class="entry-no">No. ${number}</span><h3>${escape(artwork.title)}</h3>` +
+    `<p>${escape(meta)}</p><p class="entry-price">${escape(status)} <span aria-hidden="true">↗</span></p></div></a></li>`;
+}
+
 export async function renderPage(response, url, env, ctx) {
   const page = url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/index';
   const category = { '/original-paintings': 'originals', '/art-prints': 'prints' }[page] ?? null;
   const id = page === '/artwork' ? url.searchParams.get('id') ?? '' : null;
   const validId = id && /^[a-z0-9][a-z0-9-]{0,79}$/.test(id);
-  const [site, gallery, artwork] = await Promise.all([
+  const [site, gallery, artwork, entries] = await Promise.all([
     siteContent(env, ctx),
     category ? galleryPage(env, ctx, category) : null,
     validId ? artworkDetail(env, ctx, id) : null,
+    page === '/index' ? journal(env, ctx) : null,
   ]);
 
   const data = { site };
@@ -74,6 +86,10 @@ export async function renderPage(response, url, env, ctx) {
         },
       });
   }
+
+  if (entries?.length) rewriter = rewriter.on('[data-journal] .journal-list', {
+    element(list) { list.setInnerContent(entries.map(entry).join(''), { html: true }); },
+  });
 
   if (artwork) rewriter = rewriter.on('title', { element(title) { title.setInnerContent(`${artwork.title} — BOMAS Atelier`); } });
 
