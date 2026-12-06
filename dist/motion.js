@@ -46,7 +46,9 @@
       ornaments.forEach(el=>style(el,'transform',`rotate(${position(el,current)*210}deg)`));
       titles.forEach(el=>{const p=position(el,current);style(el,'transform',`translate3d(${(.5-p)*(mobile?8:24)}px,0,0)`);});
       // The hero painting drifts up gently as the page scrolls away.
-      if(heroArt)style(heroArt,'transform',`translate3d(0,${Math.min(current,innerHeight)*-.06}px,0) rotate(-3deg)`);
+      // Phones keep the CSS arrival animation; script-driven drift judders under touch scrolling.
+      if(heroArt&&!mobile)style(heroArt,'transform',`translate3d(0,${Math.min(current,innerHeight)*-.06}px,0) rotate(-3deg)`);
+      else if(heroArt&&heroArt.style.transform)heroArt.style.transform='';
       if(intro)style(intro,'transform',`translate3d(${(.5-position(intro,current))*35}px,0,0)`);
     }
     if(current!==target)frame=requestAnimationFrame(draw);else lastTime=0;
