@@ -1,0 +1,19 @@
+{
+  "name": "bomas-atelier",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "generate": "node scripts/generate-pages.mjs",
+    "check:motion": "node scripts/check-motion.mjs"
+  },
+  "dependencies": {
+    "@neon/auth": "0.8.2",
+    "@neondatabase/serverless": "1.2.0",
+    "aws4fetch": "^1.0.20"
+  },
+  "devDependencies": {
+    "wrangler": "^4.171.0"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "bomas",
+  "main": "worker/index.mjs",
+  "compatibility_date": "2026-11-13",
+  "compatibility_flags": ["nodejs_compat"],
+  // Run next to the Neon database (AWS Europe Central 1, Frankfurt) instead of across the Atlantic.
+  "placement": { "region": "aws:eu-central-1" },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // Only pages that show studio data, the studio and the API go through the Worker;
+    // CSS, scripts and images are served straight from Cloudflare's edge.
+    "run_worker_first": [
+      "/api/*", "/", "/index*", "/collection*", "/original-paintings*", "/art-prints*", "/artwork*", "/studio", "/studio/*"
+    ]
+  },
+  // Copy of public data so visitors do not wake the database. Wrangler creates it on first deploy.
+  "kv_namespaces": [{ "binding": "BOMAS_CACHE" }],
+  "observability": { "enabled": true }
+  // Secrets (set with `npx wrangler secret put NAME`): DATABASE_URL, NEON_AUTH_BASE_URL, NEON_AUTH_COOKIE_SECRET,
+  // BOMAS_STORAGE_ENDPOINT, BOMAS_STORAGE_REGION, BOMAS_STORAGE_ACCESS_KEY, BOMAS_STORAGE_SECRET_KEY, BOMAS_ADMIN_EMAIL
+}

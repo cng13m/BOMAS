@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Studio · BOMAS Atelier</title>
+  <link rel="stylesheet" href="/studio/studio.css">
+  <script type="module" src="/studio/studio.js?v=blendi-password"></script>
+</head>
+<body>
+  <main class="login" id="login">
+    <aside class="login-art">
+      <a class="wordmark" href="/">BOMAS <span>ATELIER</span></a>
+      <div><p class="eyebrow">THE STUDIO</p><p class="art-title">A place for<br>your work.</p></div>
+    </aside>
+    <section class="login-panel" aria-labelledby="login-title">
+      <a class="mobile-mark wordmark" href="/">BOMAS <span>ATELIER</span></a>
+      <p class="eyebrow">PRIVATE STUDIO</p>
+      <h1 id="login-title">Sign in</h1>
+      <p class="subtle" id="login-description">Enter your studio email and password.</p>
+      <form id="login-form" method="post" action="/api/studio-auth">
+        <label>Studio email<input name="email" type="email" autocomplete="email" placeholder="name@example.com" required maxlength="254"></label>
+        <label id="recovery-code-field" hidden>Recovery code<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6"></label>
+        <label id="password-field">Password<input name="password" type="password" autocomplete="current-password" maxlength="128" required></label>
+        <label id="confirm-password-field" hidden>Confirm new password<input name="confirmPassword" type="password" autocomplete="new-password" maxlength="128"></label>
+        <p class="message" id="login-message" role="status"></p>
+        <button class="primary" id="login-submit" type="submit">Sign in <span aria-hidden="true">↗</span></button>
+        <button type="button" class="text-button" id="password-help">Set or reset password</button>
+      </form>
+      <a class="back" href="/">← Back to BOMAS Atelier</a>
+    </section>
+  </main>
+
+  <div id="studio" class="studio" hidden>
+    <aside class="sidebar">
+      <a class="wordmark" href="/">BOMAS <span>ATELIER</span></a>
+      <nav aria-label="Studio">
+        <span class="eyebrow">WORKSPACE</span>
+        <button type="button" id="show-listings" aria-current="page"><span aria-hidden="true">▤</span> Listings</button>
+        <button type="button" id="show-website"><span aria-hidden="true">◇</span> Website</button>
+        <a href="/collection.html" target="_blank" rel="noopener"><span aria-hidden="true">↗</span> View website</a>
+      </nav>
+      <button type="button" class="signout" id="signout">Sign out <span aria-hidden="true">↗</span></button>
+    </aside>
+    <main class="workspace">
+      <header class="workspace-top"><span>BOMAS STUDIO</span><span>Administrator</span></header>
+      <section class="content" id="listings-panel" aria-labelledby="listing-title">
+        <div class="section-top">
+          <div><p class="eyebrow">CATALOG</p><h1 id="listing-title" tabindex="-1">Listings</h1><p class="subtle">Manage the artwork in your online collection.</p></div>
+          <button class="primary" type="button" id="new-listing"><span aria-hidden="true">＋</span> Add artwork</button>
+        </div>
+        <details class="card" id="blendi-password-settings" hidden>
+          <summary>Set Blendi’s password</summary>
+          <p class="subtle">Set a new password for blendishefkiu1@gmail.com.</p>
+          <form id="blendi-password-form" method="post" action="/api/studio-auth">
+            <label>New password<input name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required></label>
+            <label>Confirm new password<input name="confirmPassword" type="password" autocomplete="new-password" minlength="12" maxlength="128" required></label>
+            <p class="message" id="blendi-password-message" role="status"></p>
+            <button class="secondary" type="submit">Save password</button>
+          </form>
+        </details>
+        <p class="message" id="studio-message" role="status"></p>
+        <div class="table" id="listing-table" hidden>
+          <div class="table-head"><span>Artwork</span><span>Price</span><span>Status</span><span></span></div>
+          <ul id="listing-rows"></ul>
+        </div>
+        <div class="empty" id="empty" hidden><span aria-hidden="true">◇</span><h2>Your collection starts here</h2><p>Add your first artwork and save it as a draft or publish it to the gallery.</p><button class="secondary" type="button" id="first-listing">Add your first artwork</button></div>
+        <button class="secondary more" id="more-listings" type="button" hidden>Load more</button>
+      </section>
+
+      <section class="content" id="website-panel" aria-labelledby="website-title" hidden>
+        <div class="section-top">
+          <div><h1 id="website-title" tabindex="-1">Website</h1><p class="subtle">Edit what visitors see on your website.</p></div>
+          <a class="secondary" href="/" target="_blank" rel="noopener">View live site ↗</a>
+        </div>
+        <p class="message" id="website-message" role="status"></p>
+        <form id="website-form" hidden>
+          <div id="website-fields"></div>
+          <div class="editor-actions">
+            <button class="secondary" type="button" id="reload-website">Discard changes</button>
+            <button class="primary" type="submit" id="publish-website">Publish website ↗</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="content" id="editor-panel" aria-labelledby="editor-title" hidden>
+        <button class="text-button back" type="button" id="back-to-listings">← All listings</button>
+        <div class="section-top"><div><p class="eyebrow">CATALOG</p><h1 id="editor-title" tabindex="-1">Add artwork</h1><p class="subtle">Add a photo and the details visitors will see in the gallery.</p></div></div>
+        <form id="listing-form">
+          <div class="editor-grid">
+            <div class="card">
+              <h2>Artwork details</h2>
+              <label>Title <input name="title" required maxlength="120" placeholder="e.g. Botanical Study"></label>
+              <div class="field-pair">
+                <label>Collection<select name="category"><option value="originals">Original paintings</option><option value="prints">Art prints</option></select></label>
+                <label>Availability<select name="availability"><option>Available</option><option>Reserved</option><option>Sold</option></select></label>
+              </div>
+              <div class="field-pair">
+                <label>Price (EUR)<input name="price" type="number" min="0" max="99999999.99" step="0.01" placeholder="On request"></label>
+                <label>Year<input name="year" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="e.g. 2026"></label>
+              </div>
+              <div class="field-pair">
+                <label>Medium<input name="medium" maxlength="120" placeholder="e.g. Acrylic on canvas"></label>
+                <label>Dimensions<input name="dimensions" maxlength="120" placeholder="e.g. 60 × 80 cm"></label>
+              </div>
+              <label>Description<textarea name="description" rows="5" maxlength="4000" placeholder="Tell visitors about this piece."></textarea></label>
+            </div>
+            <div class="card image-card">
+              <h2>Artwork image</h2>
+              <label class="image-picker">
+                <img id="image-preview" alt="Artwork preview" hidden>
+                <span id="image-placeholder"><span aria-hidden="true">＋</span> Choose an image</span>
+                <input type="file" name="image" accept="image/jpeg,image/png,image/webp" aria-describedby="image-help">
+              </label>
+              <p class="subtle" id="image-help">JPG, PNG or WebP. The photo is resized for the website.</p>
+            </div>
+          </div>
+          <p class="message" id="editor-message" role="status"></p>
+          <div class="editor-actions">
+            <button class="secondary" type="submit" name="visibility" value="draft" id="draft-button">Save draft</button>
+            <button class="primary" type="submit" name="visibility" value="published" id="publish-button">Publish artwork <span aria-hidden="true">↗</span></button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

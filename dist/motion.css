@@ -101,3 +101,35 @@
 }
 @keyframes arrive-mobile{from{opacity:0;transform:translateY(40px) rotate(0)}to{opacity:1;transform:rotate(-5deg)}}
 @media(max-width:340px){.hero .art-tag{font-size:7px;letter-spacing:.3px;padding:8px 9px;left:-8px}.hero .scroll-link{white-space:nowrap}.hero .hero-foot p{font-size:9.5px;max-width:none}}
+
+/* Readable labels and comfortable controls across screen sizes. */
+.menu-toggle{min-height:44px;min-width:76px;font-size:12px}
+.menu{overflow-y:auto}
+nav a,.categories a,.text-link{min-height:44px}
+.work p,footer p{line-height:1.6}
+@media(max-width:600px){
+  .categories{flex-wrap:wrap;gap:12px 22px}
+  .menu a{min-height:56px}
+  footer{gap:24px}
+}
+
+/* Type and colour system: three typefaces, one job each, and a short size scale.
+   Barlow Condensed = display headlines, Libre Caslon = titles and editorial lines, DM Sans = everything else. */
+.small,.section-label,.breadcrumb,.sample,.edition,.product-badge,.product-view,.story-label,.story-count,
+.footer-bottom,.menu p,.coming,.work-caption span,.listing-summary .section-label{
+  font-size:var(--fs-label);letter-spacing:.1em;font-weight:500}
+.hero-foot p,.collection-top p,.product-caption p,.listing-status,.listing-disclosure,.artwork-preview-note,
+.concept-note,.detail-note,.listing-image p,.categories a,.page-tabs a,.footer-links,.work>p,
+.listing-information dl>div,.listing-back,.back-collection{font-size:var(--fs-small)}
+.page-intro>p,.category-copy>p,.seller-description,.listing-description p,.listing-accordion p,
+.listing-accordion summary,.intro-copy p,.dialog-copy p{font-size:var(--fs-body);line-height:1.75}
+/* Muted text uses a real colour instead of fading with opacity. */
+.concept-note,.detail-note,.artwork-preview-note,.listing-image p,.listing-status,.listing-disclosure,
+.listing-information dd,.listing-accordion p,.product-caption p{opacity:1;color:var(--ink-soft)}
+/* No typeface switches in the middle of a headline. */
+.page-intro h1 em,.statement h2 em{font:inherit;text-transform:inherit;font-style:normal}
+@media(max-width:600px){
+  :root{--fs-label:10px;--fs-small:12px;--fs-body:14px}
+  .product-badge{padding:6px 8px}
+  .product-view{letter-spacing:.06em}
+}

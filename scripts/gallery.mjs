@@ -1,13 +1,15 @@
 import fs from 'node:fs';
-export const artworks=JSON.parse(fs.readFileSync(new URL('../dist/artworks.json',import.meta.url),'utf8'));
-const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-export function gallery(category){
-  return `<section class="artwork-gallery" aria-label="${category==='originals'?'Original paintings':'Art prints'}">${artworks.filter(a=>a.category===category).map(a=>{const price=a.price!=null?new Intl.NumberFormat('en',{style:'currency',currency:a.currency||'EUR'}).format(a.price):'Price to be announced';return `<a class="artwork-tile" href="listing-${escape(a.id)}.html" aria-label="View ${escape(a.title)}"><div class="product-image"><img src="${escape(a.image)}" alt="${escape(a.title)}" loading="lazy" width="1024" height="1536">${a.preview?'<span class="product-badge">Preview</span>':''}</div><div class="product-caption"><div><h2>${escape(a.title)}</h2><p>${escape(price)}</p></div></div></a>`;}).join('')}</section>`;
-}
-export function listing(a){
-  const category=a.category==='originals'?'Original Paintings':'Art Prints',back=a.category==='originals'?'original-paintings.html':'art-prints.html';
-  const value=v=>escape(v||'To be confirmed by the seller');
-  const price=a.price!=null?new Intl.NumberFormat('en',{style:'currency',currency:a.currency||'EUR'}).format(a.price):'Price to be announced';
-  const info=[['Dimensions',a.dimensions],['Medium',a.medium],['Surface / paper',a.surface],['Framing',a.framing],['Year',a.year],['Signature',a.signature],...(a.category==='prints'?[['Edition',a.edition]]:[])];
-  return `<div class="listing-wrap"><a class="listing-back" href="${back}">← ${category}</a><article class="listing-product"><div class="listing-image"><a href="${escape(a.image)}" target="_blank" rel="noopener" aria-label="View full-size ${escape(a.title)}"><img src="${escape(a.image)}" alt="${escape(a.title)}" width="1024" height="1536"></a><p>View full-size artwork ↗</p></div><div class="listing-summary"><span class="section-label">${category.toUpperCase()}</span><h1>${escape(a.title)}</h1><p class="listing-price">${escape(price)}</p><p class="listing-status">${a.preview?'Collection preview · Not for sale yet':value(a.availability)}</p><button class="purchase-unavailable" disabled>Not available to purchase yet</button>${a.preview?'<p class="listing-disclosure">Illustrative concept artwork. This preview slot will be replaced with a seller listing.</p>':''}<section class="listing-description"><h2>About this artwork</h2><p>${escape(a.sellerDescription||'The seller has not published a description for this artwork yet.')}</p></section><section class="listing-information"><h2>Artwork details</h2><dl>${info.map(([label,v])=>`<div><dt>${label}</dt><dd>${value(v)}</dd></div>`).join('')}</dl></section><details class="listing-accordion" open><summary>Delivery & packaging</summary><p>${escape(a.shipping||'Delivery destinations, dispatch times, packaging, and shipping costs will be provided by the seller before orders open.')}</p></details><details class="listing-accordion"><summary>Returns & care</summary><p>${escape(a.returns||'The seller’s returns policy and artwork care instructions will be published before orders open.')}</p></details><a class="text-link" href="${back}">Browse ${category} ↗</a></div></article></div>`;
+const manifestUrl=new URL('../dist/assets/optimized/manifest.json',import.meta.url);
+// Web-sized copies made by scripts/optimize-images.ps1; falls back to the original file when missing.
+export const images=fs.existsSync(manifestUrl)?JSON.parse(fs.readFileSync(manifestUrl,'utf8').replace(/^﻿/,'')):{};
+export const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+// Responsive <img>: smallest suitable file, real dimensions, lazy unless it is above the fold.
+export function picture(src,alt,{sizes='100vw',eager=false}={}){
+  const info=images[src],attrs=[`alt="${escape(alt)}"`];
+  if(info){const variants=Object.entries(info.variants).sort((a,b)=>a[0]-b[0]);
+    attrs.unshift(`src="${variants.at(-1)[1]}"`,`srcset="${variants.map(([w,file])=>file+' '+w+'w').join(', ')}"`,`sizes="${sizes}"`);
+    attrs.push(`width="${info.width}"`,`height="${info.height}"`);}
+  else attrs.unshift(`src="${escape(src)}"`);
+  attrs.push(eager?'fetchpriority="high"':'loading="lazy"','decoding="async"');
+  return `<img ${attrs.join(' ')}>`;
 }

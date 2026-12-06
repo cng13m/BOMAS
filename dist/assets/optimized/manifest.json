@@ -1,0 +1,10 @@
+﻿{
+    "assets/botanical-study.png":  {
+                                       "width":  1024,
+                                       "height":  1536,
+                                       "variants":  {
+                                                        "800":  "assets/optimized/botanical-study-800.jpg",
+                                                        "1024":  "assets/optimized/botanical-study-1600.jpg"
+                                                    }
+                                   }
+}

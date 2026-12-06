@@ -30,3 +30,7 @@ Desktop.ini
 
 # dist/ contains the hand-authored website source and is intentionally tracked.
 # .openai/hosting.json contains non-secret Site deployment configuration.
+
+# Cloudflare local state and secrets
+.wrangler/
+.dev.vars*
