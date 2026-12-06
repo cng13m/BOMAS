@@ -17,6 +17,12 @@
   },
   // Copy of public data so visitors do not wake the database. Wrangler creates it on first deploy.
   "kv_namespaces": [{ "binding": "BOMAS_CACHE" }],
+  "workers_dev": true,
+  "preview_urls": true,
+  "routes": [
+    { "pattern": "bomas-studio.com", "custom_domain": true },
+    { "pattern": "www.bomas-studio.com", "custom_domain": true }
+  ],
   "observability": { "enabled": true }
   // Secrets (set with `npx wrangler secret put NAME`): DATABASE_URL, NEON_AUTH_BASE_URL, NEON_AUTH_COOKIE_SECRET,
   // BOMAS_STORAGE_ENDPOINT, BOMAS_STORAGE_REGION, BOMAS_STORAGE_ACCESS_KEY, BOMAS_STORAGE_SECRET_KEY, BOMAS_ADMIN_EMAIL
