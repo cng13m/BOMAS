@@ -114,14 +114,14 @@ function showArtwork(artwork) {
   fullSize.target = '_blank';
   fullSize.rel = 'noopener';
   fullSize.append(artworkImage(artwork));
-  photo.append(fullSize, node('p', null, 'View artwork image ↗'));
+  fullSize.setAttribute('aria-label', 'Open the full-size image');
+  photo.append(fullSize);
   const summary = node('div', 'listing-summary');
-  summary.append(node('span', 'section-label', original ? 'FROM THE JOURNAL · ORIGINAL' : 'FROM THE JOURNAL · ART PRINT'),
-    node('h1', null, artwork.title), node('p', 'listing-price', price(artwork)));
+  summary.append(node('h1', null, artwork.title), node('p', 'listing-price', price(artwork)));
   if (artwork.availability) summary.append(node('p', 'listing-status', artwork.availability));
   if (artwork.description) {
     const description = node('section', 'listing-description');
-    description.append(node('h2', null, 'Behind this page'), node('p', null, artwork.description));
+    description.append(node('p', null, artwork.description));
     summary.append(description);
   }
   const facts = [['Dimensions', 'dimensions'], ['Medium', 'medium'], ['Surface / paper', 'surface'],
@@ -135,7 +135,7 @@ function showArtwork(artwork) {
   }
   if (entries.childElementCount) {
     const information = node('section', 'listing-information');
-    information.append(node('h2', null, 'Artwork details'), entries);
+    information.append(entries);
     summary.append(information);
   }
   for (const [label, field] of [['Delivery & packaging', 'shipping'], ['Returns & care', 'returns']]) {
