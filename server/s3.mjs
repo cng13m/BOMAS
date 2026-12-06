@@ -8,8 +8,23 @@ export class DeleteObjectCommand { constructor(input) { this.method = 'DELETE'; 
 
 export class S3Client {
   constructor({ endpoint, region, credentials }) {
-    this.endpoint = String(endpoint ?? '').replace(/\/+$/, '');
-    this.aws = new AwsClient({ ...credentials, region: region || 'auto', service: 's3', retries: 2 });
+    // Values pasted from a .env file often keep their quotes or a stray space.
+    // Also accepts a whole pasted line such as NAME="value".
+    const clean = value => String(value ?? '').trim().replace(/^[A-Za-z0-9_]+\s*=\s*/, '').replace(/^["']+|["']+$/g, '').trim();
+    this.endpoint = clean(endpoint).replace(/\/+$/, '');
+    if (this.endpoint && !/^https?:\/\//.test(this.endpoint)) this.endpoint = 'https://' + this.endpoint;
+    if (!URL.canParse(this.endpoint)) {
+      const e = this.endpoint;
+      throw new Error(`Storage endpoint is not a valid URL (length ${e.length}, https ${e.startsWith('https://')}, ` +
+        `ends .tech ${e.endsWith('.tech')}, has space ${/\s/.test(e)})`);
+    }
+    this.aws = new AwsClient({
+      accessKeyId: clean(credentials?.accessKeyId),
+      secretAccessKey: clean(credentials?.secretAccessKey),
+      region: clean(region) || 'auto',
+      service: 's3',
+      retries: 2,
+    });
   }
 
   objectUrl(bucket, key) {

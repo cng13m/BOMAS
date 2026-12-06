@@ -33,7 +33,8 @@ export default {
       const response = new Response(object.Body, { headers: { ...headers, 'Content-Type': 'image/webp' } });
       if (row.published && current && edge) ctx?.waitUntil(edge.put(request, response.clone()).catch(() => null));
       return response;
-    } catch {
+    } catch (error) {
+      console.error('artwork-image:', error?.message);
       return json({ error: 'The artwork image is temporarily unavailable.' }, 503);
     }
   },

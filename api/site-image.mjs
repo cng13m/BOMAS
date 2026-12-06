@@ -25,7 +25,8 @@ export default {
       } });
       if (edge) ctx?.waitUntil(edge.put(request, response.clone()).catch(() => null));
       return response;
-    } catch {
+    } catch (error) {
+      console.error('site-image:', error?.message);
       return json({ error: 'Image temporarily unavailable.' }, 503);
     }
   },
