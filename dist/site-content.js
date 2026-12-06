@@ -1,6 +1,6 @@
+import { imageFallbacks } from '/site-fields.js';
+
 const textTargets = {
-  heroLine1: '.hero-heading h1 > span:first-child',
-  heroLine2: '.hero-heading h1 > span:nth-child(2)',
   collectionHeading: '.collection-top h2',
   originalsTitle: '#originals h3, header a[href="original-paintings.html"]:not(.brand), .menu a[href="original-paintings.html"], .categories a[href="original-paintings.html"], .footer-links a[href="original-paintings.html"]',
   printsTitle: '#prints h3, .menu a[href="art-prints.html"], .categories a[href="art-prints.html"], .footer-links a[href="art-prints.html"]',
@@ -11,7 +11,9 @@ const textTargets = {
 };
 
 const imageTargets = {
-  heroImage: ['.hero-art img', 'heroAlt'],
+  heroImage: ['[data-hero-slide="1"] img', 'heroAlt'],
+  heroImage2: ['[data-hero-slide="2"] img', 'heroAlt2'],
+  heroImage3: ['[data-hero-slide="3"] img', 'heroAlt3'],
   originalsImage: ['#originals .work-image img', 'originalsAlt'],
   printsImage: ['#prints .work-image img', 'printsAlt'],
 };
@@ -50,11 +52,13 @@ function updateWebsite({ content = {}, images = {} }) {
   }
   for (const [key, [selector, alt]] of Object.entries(imageTargets)) {
     document.querySelectorAll(selector).forEach(image => {
-      if (typeof content[alt] === 'string') image.alt = content[alt];
-      if (typeof images[key] === 'string' && images[key].startsWith('/api/site-image?')) {
+      // Hidden slider copies keep an empty alt; only the readable copy is described.
+      if (typeof content[alt] === 'string' && image.alt) image.alt = content[alt];
+      const src = images[key] ?? images[imageFallbacks[key]];
+      if (typeof src === 'string' && src.startsWith('/api/site-image?')) {
         image.removeAttribute('srcset');
         image.removeAttribute('sizes');
-        image.src = images[key];
+        if (image.getAttribute('src') !== src) image.src = src;
         image.closest('.work-image')?.querySelector('.sample')?.remove();
       }
     });

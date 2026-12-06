@@ -1,4 +1,4 @@
-import { sections, siteFields, maxSiteImageBytes } from '/site-fields.js';
+import { sections, siteFields, maxSiteImageBytes, imageFallbacks } from '/site-fields.js';
 
 const byId = id => document.getElementById(id);
 const login = byId('login');
@@ -337,10 +337,12 @@ function websiteField([name, title, type, initial, limit], settings) {
     return label;
   }
 
+  // What the site shows when this slot has no image of its own.
+  const original = settings.images[imageFallbacks[name]] ?? initial;
   const card = element('div', null, 'website-image');
   const image = element('img');
   image.alt = title + ' preview';
-  image.src = settings.images[name] ?? initial;
+  image.src = settings.images[name] ?? original;
   const input = element('input');
   input.type = 'file';
   input.accept = 'image/jpeg,image/png,image/webp';
@@ -353,7 +355,7 @@ function websiteField([name, title, type, initial, limit], settings) {
     const preview = file ? URL.createObjectURL(file) : null;
     if (file || useOriginal) imageEdits.set(name, { file, preview, useOriginal });
     else imageEdits.delete(name);
-    image.src = preview ?? (useOriginal ? initial : settings.images[name] ?? initial);
+    image.src = preview ?? (useOriginal ? original : settings.images[name] ?? original);
     reset.disabled = useOriginal || (!file && !settings.images[name]);
   }
   input.addEventListener('change', () => changeImage(input.files[0], false));
@@ -362,7 +364,7 @@ function websiteField([name, title, type, initial, limit], settings) {
     changeImage(null, Boolean(settings.images[name]));
   });
   label.append(input);
-  card.append(image, label, reset, element('small', name === 'heroImage' ? 'A square crop works best for the moving painting.' : 'Choose a JPG, PNG or WebP image.'));
+  card.append(image, label, reset, element('small', 'Choose a JPG, PNG or WebP image.'));
   return card;
 }
 

@@ -1,12 +1,15 @@
 // Writes the studio's data into each page before it is sent, so visitors never see the placeholder
 // concept images or a "Loading…" gallery. The same data is embedded as JSON for site-content.js and catalog.js.
 import { artworkDetail, galleryPage, siteContent } from '../server/public-data.mjs';
+import { imageFallbacks } from '../dist/site-fields.js';
 
 const escape = value => String(value ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const embed = data => JSON.stringify(data).replace(/</g, '\\u003c');
 
 const coverImages = {
-  heroImage: ['.hero-art img', 'heroAlt', null],
+  heroImage: ['[data-hero-slide="1"] img', 'heroAlt', null],
+  heroImage2: ['[data-hero-slide="2"] img', 'heroAlt2', null],
+  heroImage3: ['[data-hero-slide="3"] img', 'heroAlt3', null],
   originalsImage: ['#originals .work-image img', 'originalsAlt', '#originals .work-image .sample'],
   printsImage: ['#prints .work-image img', 'printsAlt', '#prints .work-image .sample'],
 };
@@ -45,7 +48,7 @@ export async function renderPage(response, url, env, ctx) {
   });
 
   for (const [key, [selector, altKey, sample]] of Object.entries(coverImages)) {
-    const src = site.images?.[key];
+    const src = site.images?.[key] ?? site.images?.[imageFallbacks[key]];
     const alt = site.content?.[altKey];
     if (src || typeof alt === 'string') rewriter = rewriter.on(selector, {
       element(image) {

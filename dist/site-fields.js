@@ -1,9 +1,11 @@
 export const sections = [
   { title: 'Hero', fields: [
-    ['heroImage', 'Moving hero painting', 'image', '/assets/botanical-study.png'],
-    ['heroAlt', 'Hero image description', 'text', 'Concept artwork of cobalt blue shapes and orange flowers in a pale yellow vase', 180],
-    ['heroLine1', 'Headline · first line', 'text', 'A life', 18],
-    ['heroLine2', 'Headline · second line', 'text', 'in colour', 18],
+    ['heroImage', 'Hero painting 1', 'image', '/assets/botanical-study.png'],
+    ['heroAlt', 'Hero painting 1 description', 'text', 'Painting by BOMAS', 180],
+    ['heroImage2', 'Hero painting 2', 'image', '/assets/botanical-study.png'],
+    ['heroAlt2', 'Hero painting 2 description', 'text', 'Painting by BOMAS', 180],
+    ['heroImage3', 'Hero painting 3', 'image', '/assets/botanical-study.png'],
+    ['heroAlt3', 'Hero painting 3 description', 'text', 'Painting by BOMAS', 180],
   ] },
   { title: 'Collection', fields: [
     ['collectionHeading', 'Homepage collection headline', 'text', 'Own a piece of the story.', 65],
@@ -27,4 +29,6 @@ export const sections = [
 export const siteFields = Object.fromEntries(sections.flatMap(section => section.fields).map(
   ([key, label, type, initial, limit]) => [key, { label, type, initial, limit }],
 ));
+// Hero paintings 2 and 3 show these uploaded covers until their own images are chosen.
+export const imageFallbacks = { heroImage2: 'originalsImage', heroImage3: 'printsImage' };
 export const maxSiteImageBytes = 850 * 1024;
