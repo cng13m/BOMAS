@@ -170,14 +170,6 @@ h1 em,h2 em,h3 em,.statement h2 em{font-family:var(--display)!important;font-sty
   .hero-slider .obsidian-parallax-slider{--obsidian-parallax-slide-height:min(62svh,500px);--obsidian-parallax-slide-width:calc(min(62svh,500px) * 9 / 16)}
 }
 
-/* Slider controls: two round arrows and a dot per painting, centred under the strip. */
-.slider-controls{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:-.75rem}
-.slider-arrow{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid color-mix(in oklab,var(--ink) 35%,transparent);
-  background:transparent;color:var(--ink);transition:background .25s,border-color .25s}
-.slider-arrow:hover{background:var(--paper);border-color:var(--ink)}
-.slider-dots{display:flex;gap:8px}
-.slider-dots span{width:6px;height:6px;border-radius:50%;background:color-mix(in oklab,var(--ink) 30%,transparent);transition:width .3s,background .3s}
-.slider-dots span.is-active{width:22px;border-radius:3px;background:var(--ink)}
 
 /* Home: the logo carries the open header above the paintings. */
 body:not(.interior) .brand{font-size:clamp(26px,2.3vw,38px)}
@@ -185,5 +177,12 @@ body:not(.interior) .brand span{font-size:clamp(9px,.75vw,12px);margin-top:9px}
 @media(max-width:600px){
   body:not(.interior) .brand{font-size:24px}
   body:not(.interior) .brand span{font-size:9px;margin-top:7px}
-  .slider-arrow{width:36px;height:36px}
 }
+
+/* Scroll cue under the paintings: a small label over a thin line that fills downward. */
+.scroll-cue{display:flex;flex-direction:column;align-items:center;gap:12px;width:max-content;margin:clamp(14px,2.4svh,26px) auto 0;padding:4px 0 4px .32em;font:500 10px/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:color-mix(in oklab,var(--ink) 70%,transparent);text-decoration:none}
+.scroll-cue::after{content:"";width:1px;height:34px;background:linear-gradient(var(--ink),var(--ink)) 0 0/1px 0 no-repeat,color-mix(in oklab,var(--ink) 22%,transparent);animation:scroll-cue 2.4s cubic-bezier(.65,0,.35,1) infinite}
+.scroll-cue:hover{color:var(--ink)}
+@keyframes scroll-cue{0%{background-size:1px 0,auto;background-position:0 0,0 0}50%{background-size:1px 100%,auto;background-position:0 0,0 0}100%{background-size:1px 0,auto;background-position:0 100%,0 0}}
+@media(prefers-reduced-motion:reduce){.scroll-cue::after{animation:none}}
+@media(max-width:600px){.scroll-cue::after{height:26px}}
