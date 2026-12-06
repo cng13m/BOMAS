@@ -32,13 +32,13 @@
     progress.style.width=`${max>0?target/max*100:0}%`;
     if(!preference.matches){
       const mobile=innerWidth<=600;
-      if(hero){const b=bounds(heroScroll),travel=mobile?(bounds(hero)?.height||innerHeight)*.6:(b?b.height-innerHeight:innerHeight);
+      if(hero && !mobile){const b=bounds(heroScroll),travel=b?b.height-innerHeight:innerHeight;
         const raw=(heroCurrent-(b?.top||0))/Math.max(1,travel);
         const p=clamp((raw-.025)/.9),ease=p*p*(3-2*p);
         // Hold the headline in view while the central painting glides into the right margin.
-        style(heroArt,'transform',`translate3d(${ease*innerWidth*(mobile?.41:.38)}px,${ease*30}px,0) rotate(${-9+ease*12}deg) scale(${1-ease*(mobile?.57:.28)})`);
-        style(heroHeading,'transform',`scale(${1-ease*(mobile?.26:.04)})`);
-        heroLines.forEach((line,i)=>style(line,'transform',`translate3d(${ease*(mobile?(i?5:-8):(i?24:-50))}px,${ease*-35}px,0)`));
+        style(heroArt,'transform',`translate3d(${ease*innerWidth*.38}px,${ease*30}px,0) rotate(${-9+ease*12}deg) scale(${1-ease*.28})`);
+        style(heroHeading,'transform',`scale(${1-ease*.04})`);
+        heroLines.forEach((line,i)=>style(line,'transform',`translate3d(${ease*(i?24:-50)}px,${ease*-35}px,0)`));
         style($('.hero-note'),'opacity',String(1-ease*.75));
       }
       if(story){const b=bounds(story),p=clamp((current-b.top)/Math.max(1,b.height-innerHeight));
@@ -59,7 +59,7 @@
       titles.forEach(el=>{const p=position(el,current);style(el,'transform',`translate3d(${(.5-p)*(mobile?16:55)}px,0,0)`);});
       if(intro)style(intro,'transform',`translate3d(${(.5-position(intro,current))*35}px,0,0)`);
     }
-    if(current!==target||(!preference.matches&&hero&&heroCurrent!==target))frame=requestAnimationFrame(draw);else lastTime=0;
+    if(current!==target||(!preference.matches&&hero&&innerWidth>600&&heroCurrent!==target))frame=requestAnimationFrame(draw);else lastTime=0;
   }
   function wake(){if(!frame)frame=requestAnimationFrame(draw);}
   function configure(){
@@ -68,7 +68,15 @@
     current=heroCurrent=scrollY;measure();
   }
   addEventListener('scroll',wake,{passive:true});
-  addEventListener('resize',measure,{passive:true});
+  addEventListener('resize',()=>{
+    if(hero && innerWidth<=600){
+      heroArt.style.transform='';
+      heroHeading.style.transform='';
+      heroLines.forEach(line=>{line.style.transform='';});
+      document.querySelector('.hero-note').style.opacity='';
+    }
+    measure();
+  },{passive:true});
   addEventListener('load',measure,{once:true});
   document.fonts?.ready.then(measure);
   preference.addEventListener('change',configure);
