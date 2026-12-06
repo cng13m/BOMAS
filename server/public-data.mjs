@@ -30,15 +30,6 @@ const load = {
     `;
     return { artworks: rows.slice(0, pageSize).map(publicArtwork), hasMore: rows.length > pageSize };
   },
-  async journal() {
-    const rows = await database()`
-      SELECT id, category, title, image_url AS image, price, currency, availability, year, revision,
-             count(*) OVER () AS total
-      FROM bomas_artworks WHERE published
-      ORDER BY created_at DESC, id DESC LIMIT ${journalSize}
-    `;
-    return rows.map(({ total, ...artwork }, index) => ({ ...publicArtwork(artwork), entry: Number(total) - index }));
-  },
   async artwork(id) {
     const [row] = await database()`
       SELECT id, category, title, image_url AS image, seller_description AS description, price, currency,
@@ -53,9 +44,6 @@ const load = {
   },
 };
 
-// The home page journal shows the newest works across both categories.
-const journalSize = 12;
-export const journal = (env, ctx) => cached(env, ctx, 'journal', load.journal);
 export const siteContent = (env, ctx) => cached(env, ctx, 'site', load.site);
 // Only the first page of each gallery is kept in KV; "Load more" pages come from the database.
 export const galleryPage = (env, ctx, category, offset = 0) =>
@@ -66,7 +54,7 @@ export const imageRecord = (env, ctx, id) => cached(env, ctx, 'image:' + id, () 
 // Called after the studio saves, so visitors see changes immediately.
 export async function refreshAfterSave(env, { site = false, artworkId } = {}) {
   const jobs = [refresh(env, 'gallery:originals', () => load.gallery('originals')),
-    refresh(env, 'gallery:prints', () => load.gallery('prints')), refresh(env, 'journal', load.journal)];
+    refresh(env, 'gallery:prints', () => load.gallery('prints'))];
   if (site) jobs.push(refresh(env, 'site', load.site));
   if (artworkId) jobs.push(refresh(env, 'artwork:' + artworkId, () => load.artwork(artworkId)),
     refresh(env, 'image:' + artworkId, () => load.image(artworkId)));
