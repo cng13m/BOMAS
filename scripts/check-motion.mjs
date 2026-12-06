@@ -13,7 +13,7 @@ for(const home of [true,false]){
   function settle(){let count=0;while(frames.length){assert.ok(count++<200,'animation must settle instead of looping while idle');frames.shift()(now+=16);}}
   vm.runInContext(code,context);settle();assert.ok(classes.has('motion-enabled'));
   const before=art.style.transform;context.scrollY=1300;events.scroll();settle();assert.notEqual(art.style.transform,before,'artwork must move with scroll');
-  if(home){assert.notEqual(single['.story-art'].style.transform,'');assert.ok(words.some(w=>Number(w.style.opacity)>0));assert.ok(single['.hero-art'].style.transform.includes('translate3d(0,-48px,0)'),'hero painting drifts up gently, capped at the first screen');context.scrollY=0;events.scroll();settle();assert.ok(single['.hero-art'].style.transform.startsWith('translate3d(0,0px'),'scrolling back restores the hero painting');}
+  if(home){assert.notEqual(single['.story-art'].style.transform,'');assert.ok(words.some(w=>Number(w.style.opacity)>0));assert.ok(single['.hero-art'].style.transform.startsWith('translate3d(486.4px'),'hero painting drifts up gently, capped at the first screen');context.scrollY=0;events.scroll();settle();assert.ok(single['.hero-art'].style.transform.startsWith('translate3d(0px'),'scrolling back restores the hero painting');}
   preference.matches=true;preferenceChange();settle();assert.equal(art.style.transform,'');assert.ok(!classes.has('motion-enabled'));
   context.scrollY=0;events.scroll();settle();assert.equal(art.style.transform,'','reduced motion must stay static');
 }

@@ -197,3 +197,25 @@ footer{padding:72px var(--gutter) 28px;gap:40px}
 .listing-description h2,.listing-accordion h2{font-family:var(--sans)!important;font-weight:500!important;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted,#6b665d);margin:0 0 12px}
 
 @keyframes arrive-mobile{from{opacity:0;transform:translateY(40px) rotate(0)}to{opacity:1;transform:rotate(-3deg)}}
+
+/* ---------- Desktop hero: full-width headline, central painting that glides right on scroll ---------- */
+@media(min-width:601px){
+  .hero,.motion-enabled .hero-scroll .hero{display:block;position:relative;height:100vh;height:100svh;min-height:600px;max-height:none;padding:0;overflow:hidden}
+  .motion-enabled .hero-scroll{height:245svh}
+  .motion-enabled .hero-scroll .hero{position:sticky;top:0}
+  .hero .hero-heading,.motion-enabled .hero .hero-heading{position:absolute;left:var(--gutter);top:27%;width:auto;margin:0;z-index:1;transform-origin:left center}
+  .hero h1,.motion-enabled .hero h1{font-size:min(15.5vw,30svh);line-height:.88;letter-spacing:-.03em}
+  .hero h1>span:last-child{padding-left:.45em}
+  .hero .hero-art,.motion-enabled .hero .hero-art{position:absolute;left:37%;top:25%;right:auto;height:52svh;max-height:600px;width:auto;aspect-ratio:4/5;margin:0;transform:rotate(-9deg);transform-origin:left center;z-index:3;will-change:transform}
+  .hero .hero-note,.motion-enabled .hero .hero-note{position:absolute;right:var(--gutter);left:auto;top:clamp(100px,14svh,150px);width:min(26%,380px);max-width:none;z-index:4}
+  .hero .hero-foot{position:absolute;left:var(--gutter);right:var(--gutter);bottom:32px;z-index:4}
+}
+@media(min-width:601px) and (max-width:900px){
+  .hero .hero-art,.motion-enabled .hero .hero-art{left:38%;top:34%;height:40svh}
+  .hero .hero-heading,.motion-enabled .hero .hero-heading{top:34%}
+  .hero .hero-note,.motion-enabled .hero .hero-note{width:34%}
+}
+@media(min-width:601px) and (prefers-reduced-motion:reduce){
+  .motion-enabled .hero-scroll{height:auto}
+  .hero .hero-art,.motion-enabled .hero .hero-art{left:auto;right:var(--gutter);transform:rotate(-4deg)}
+}

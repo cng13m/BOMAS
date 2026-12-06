@@ -3,7 +3,7 @@
   const root=document.documentElement;
   const clamp=(n,min=0,max=1)=>Math.min(max,Math.max(min,n));
   const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-  const heroArt=$('.hero-art');
+  const hero=$('.hero'), heroScroll=$('.hero-scroll'), heroArt=$('.hero-art'), heroHeading=$('.hero-heading'), heroLines=$$('.hero-heading h1>span');
   const story=$('.scroll-story'), storyArt=$('.story-art'), words=$$('.story-word');
   const storyCount=$('.story-count'), storyTrack=$('.story-track span');
   const cards=$$('.collection .work'), images=$$('.work-image>img,.work-image>.paper');
@@ -11,10 +11,10 @@
   const titles=$$('.page-intro h1,.statement h2'), intro=$('.intro-copy h2');
   const progress=$('.progress');
   const altered=new Set();
-  let frame=0, current=scrollY, lastTime=0, measurements=[];
+  let frame=0, current=scrollY, heroCurrent=scrollY, lastTime=0, measurements=[];
   function style(el,property,value){if(!el)return;el.style[property]=value;altered.add(el);}
   function measure(){
-    const list=[heroArt,story,...cards,...images,...ornaments,...titles,intro].filter(Boolean);
+    const list=[heroScroll,hero,story,...cards,...images,...ornaments,...titles,intro].filter(Boolean);
     measurements=list.map(el=>{const r=el.getBoundingClientRect();return {el,top:r.top+scrollY,height:r.height};});
     wake();
   }
@@ -24,11 +24,23 @@
     frame=0;
     const target=scrollY, dt=Math.min(64,now-(lastTime||now-16));lastTime=now;
     current+= (target-current)*(1-Math.exp(-dt/65));
+    // The opening composition gets a longer, softer follow-through than the page details.
+    heroCurrent+=(target-heroCurrent)*(1-Math.exp(-dt/180));
     if(Math.abs(target-current)<.1)current=target;
+    if(Math.abs(target-heroCurrent)<.1)heroCurrent=target;
     const max=document.documentElement.scrollHeight-innerHeight;
     progress.style.width=`${max>0?target/max*100:0}%`;
     if(!preference.matches){
       const mobile=innerWidth<=600;
+      if(hero&&!mobile){const b=bounds(heroScroll),travel=b?b.height-innerHeight:innerHeight;
+        const raw=(heroCurrent-(b?.top||0))/Math.max(1,travel);
+        const p=clamp((raw-.025)/.9),ease=p*p*(3-2*p);
+        // The central painting glides into the right margin while the headline holds.
+        style(heroArt,'transform',`translate3d(${ease*innerWidth*.38}px,${ease*30}px,0) rotate(${-9+ease*12}deg) scale(${1-ease*.28})`);
+        style(heroHeading,'transform',`scale(${1-ease*.04})`);
+        heroLines.forEach((line,i)=>style(line,'transform',`translate3d(${ease*(i?24:-50)}px,${ease*-35}px,0)`));
+        style($('.hero-note'),'opacity',String(1-ease*.75));
+      }
       if(story){const b=bounds(story),p=clamp((current-b.top)/Math.max(1,b.height-innerHeight));
         style(storyArt,'transform',`translate3d(0,${(p-.5)*55}px,0) rotate(${-9+p*11}deg) scale(${.58+p*.65})`);
         style($('.story-shade'),'background',`rgba(23,25,19,${.16+p*.4})`);
@@ -45,22 +57,22 @@
       });
       ornaments.forEach(el=>style(el,'transform',`rotate(${position(el,current)*210}deg)`));
       titles.forEach(el=>{const p=position(el,current);style(el,'transform',`translate3d(${(.5-p)*(mobile?8:24)}px,0,0)`);});
-      // The hero painting drifts up gently as the page scrolls away.
-      // Phones keep the CSS arrival animation; script-driven drift judders under touch scrolling.
-      if(heroArt&&!mobile)style(heroArt,'transform',`translate3d(0,${Math.min(current,innerHeight)*-.06}px,0) rotate(-3deg)`);
-      else if(heroArt&&heroArt.style.transform)heroArt.style.transform='';
       if(intro)style(intro,'transform',`translate3d(${(.5-position(intro,current))*35}px,0,0)`);
     }
-    if(current!==target)frame=requestAnimationFrame(draw);else lastTime=0;
+    if(current!==target||(!preference.matches&&hero&&innerWidth>600&&heroCurrent!==target))frame=requestAnimationFrame(draw);else lastTime=0;
   }
   function wake(){if(!frame)frame=requestAnimationFrame(draw);}
   function configure(){
     root.classList.toggle('motion-enabled',!preference.matches);
     if(preference.matches){altered.forEach(el=>{el.style.transform='';el.style.opacity='';el.style.background='';});altered.clear();}
-    current=scrollY;measure();
+    current=heroCurrent=scrollY;measure();
   }
   addEventListener('scroll',wake,{passive:true});
-  addEventListener('resize',measure,{passive:true});
+  addEventListener('resize',()=>{
+    // Phones use the stacked hero, so drop any desktop transforms.
+    if(hero&&innerWidth<=600){[heroArt,heroHeading,...heroLines].forEach(el=>{if(el)el.style.transform='';});const note=$('.hero-note');if(note)note.style.opacity='';}
+    measure();
+  },{passive:true});
   addEventListener('load',measure,{once:true});
   document.fonts?.ready.then(measure);
   preference.addEventListener('change',configure);
